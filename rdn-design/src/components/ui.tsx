@@ -83,6 +83,66 @@ export function ProjectCard({project,index=0}:{project:typeof baseProjects[numbe
   };
 
   return <div className={'project-card project-'+index}>
+    <div style={{position:"relative",overflow:"hidden",touchAction:"pan-y"}}>
+      <Link href={'/projekty/'+project.slug} onClickCapture={handleClickCapture} aria-label={project.name} style={{display:"block"}}>
+        <Photo src={images[current] || project.image} alt={project.name+' — '+extra.reference}/>
+      </Link>
+
+      {images.length>1&&<>
+        <button type="button" onClick={e=>{e.preventDefault();e.stopPropagation();previous();}} aria-label="Previous photo" style={{
+          position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",zIndex:5,
+          border:"none",outline:"none",background:"transparent",color:"white",
+          fontSize:38,fontWeight:300,cursor:"pointer",padding:0,
+          textShadow:"0 1px 8px rgba(0,0,0,.7)"
+        }}>‹</button>
+
+        <button type="button" onClick={e=>{e.preventDefault();e.stopPropagation();next();}} aria-label="Next photo" style={{
+          position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",zIndex:5,
+          border:"none",outline:"none",background:"transparent",color:"white",
+          fontSize:38,fontWeight:300,cursor:"pointer",padding:0,
+          textShadow:"0 1px 8px rgba(0,0,0,.7)"
+        }}>›</button>
+
+        <span style={{
+          position:"absolute",bottom:12,right:12,zIndex:5,
+          background:"transparent",color:"white",padding:0,
+          fontSize:12,letterSpacing:2,pointerEvents:"none",
+          textShadow:"0 1px 8px rgba(0,0,0,.7)"
+        }}>
+          {String(current+1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}
+        </span>
+      </>}
+    </div>
+
+    <Link href={'/projekty/'+project.slug} className="project-caption">
+      <h3>{project.name}</h3>
+      <span>{pl.categories[project.category as keyof typeof pl.categories]} · {project.year}</span>
+    </Link>
+  </div>
+}
+
+  const handleTouchEnd=(e:React.TouchEvent<HTMLDivElement>)=>{
+    if(!touchStart.current)return;
+    const diffX=e.changedTouches[0].clientX-touchStart.current.x;
+    const diffY=e.changedTouches[0].clientY-touchStart.current.y;
+
+    if(Math.abs(diffX)>45 && Math.abs(diffX)>Math.abs(diffY)){
+      if(diffX<0)next();
+      else previous();
+      ignoreClick.current=true;
+    }
+    touchStart.current=null;
+  };
+
+  const handleClickCapture=(e:React.MouseEvent<HTMLAnchorElement>)=>{
+    if(ignoreClick.current){
+      e.preventDefault();
+      e.stopPropagation();
+      ignoreClick.current=false;
+    }
+  };
+
+  return <div className={'project-card project-'+index}>
     <div
       style={{position:"relative",overflow:"hidden",touchAction:"pan-y"}}
       onTouchStart={handleTouchStart}
