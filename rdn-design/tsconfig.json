@@ -21,6 +21,7 @@
     ],
     "allowJs": true,
     "skipLibCheck": true,
+    "types": ["node"],
     "incremental": true
   },
   "include": [
