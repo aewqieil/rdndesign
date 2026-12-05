@@ -13,8 +13,8 @@ const gallery = (folder: string, files: string[]) =>
   files.map(file => `${projectPath}/${folder}/${file}.webp`);
 
 export const images = {
-  hero: `${projectPath}/гостиная/IMG_0320_результат.webp`,
-  living: `${projectPath}/гостиная/IMG_0321_результат.webp`,
+  hero: `${projectPath}/гостинная/IMG_0320_результат.webp`,
+  living: `${projectPath}/гостинная/IMG_0321_результат.webp`,
   kitchen: `${projectPath}/кухня/Кухня 1_результат.webp`,
   detail: `${projectPath}/ванная/Scene 1_результат.webp`,
   space: `${projectPath}/кафе/Кафе 1_результат.webp`,
@@ -48,7 +48,7 @@ export const projects = [
     name: "The Art of Living",
     category: "Residential",
     year: "2026",
-    gallery: gallery("гостиная", [
+    gallery: gallery("гостинная", [
       "IMG_0320_результат",
       "IMG_0321_результат",
       "IMG_0322_результат",
