@@ -31,6 +31,32 @@ export function LocaleProvider({children}:{children:React.ReactNode}){
  function setLocale(value:Locale){setLanguage(value);try{localStorage.setItem('rdn-language',value);}catch{}}
  return <Context.Provider value={{locale,setLocale}}>{children}</Context.Provider>;
 }
-export function useCopy(){const context=useContext(Context);const {locale}=context;const extra=extras[locale];const translated=locale==='pl'?null:locale==='en'?enExtra:ruExtra;return {...context,pl:copies[locale],editorial:editorials[locale],extra,projects:baseProjects.map((p,i)=>translated?{...p,name:translated.projectNames[i],description:translated.projectDescriptions[i],materials:translated.projectMaterials[i]}:p)};}
+export function useCopy() {
+  const context = useContext(Context);
+  const { locale } = context;
+
+  const extra = extras[locale];
+
+  const translated =
+    locale === "pl"
+      ? null
+      : locale === "en"
+        ? enExtra
+        : ruExtra;
+
+  return {
+    ...context,
+    pl: copies[locale],
+    editorial: editorials[locale],
+    extra,
+
+    projects: baseProjects.map((p, i) => ({
+      ...p,
+      name: translated?.projectNames?.[i] || p.name,
+      description: translated?.projectDescriptions?.[i] || p.description,
+      materials: translated?.projectMaterials?.[i] || p.materials
+    }))
+  };
+}
 export function LanguageSwitcher(){const {locale,setLocale}=useCopy();return <div className="language" role="group" aria-label="Language / Język / Язык">{(['pl','en','ru'] as const).map(lang=><button key={lang} lang={lang} aria-label={{pl:'Polski',en:'English',ru:'Русский'}[lang]} aria-pressed={locale===lang} onClick={()=>setLocale(lang)}>{lang.toUpperCase()}</button>)}</div>}
 export function SkipLink(){const {editorial}=useCopy();return <a className="skip-link" href="#main">{editorial.t0}</a>}
