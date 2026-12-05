@@ -21,3 +21,59 @@ html[lang=ru]{--display:'Roboto Condensed','Oswald','Arial Narrow',sans-serif}ht
   line-height: 1.28;
   transform: scaleY(1.24);
 }
+
+/* NEW PROJECT GALLERY */
+.detail-gallery {
+  display: block !important;
+  position: relative;
+  width: 100%;
+}
+
+.detail-gallery > .photo {
+  width: 100%;
+  height: 75vh !important;
+  min-height: 500px;
+  margin: 0 !important;
+}
+
+.detail-gallery > button {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 48px !important;
+  height: 48px !important;
+  border: 1px solid rgba(255,255,255,0.65) !important;
+  border-radius: 50% !important;
+  background: rgba(20,20,20,0.35) !important;
+  color: #fff !important;
+  font-size: 30px !important;
+  font-weight: 300 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  backdrop-filter: blur(8px) !important;
+  z-index: 5 !important;
+}
+
+.detail-gallery > button:first-of-type {
+  left: 24px !important;
+}
+
+.detail-gallery > button:nth-of-type(2) {
+  right: 24px !important;
+}
+
+@media(max-width:700px) {
+  .detail-gallery > .photo {
+    height: 480px !important;
+    min-height: 0;
+  }
+
+  .detail-gallery > button:first-of-type {
+    left: 12px !important;
+  }
+
+  .detail-gallery > button:nth-of-type(2) {
+    right: 12px !important;
+  }
+}

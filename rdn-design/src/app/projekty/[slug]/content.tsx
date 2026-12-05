@@ -6,7 +6,11 @@ import Link from "next/link";
 import { PageTitle, CTA } from "../../../components/shared";
 import { Photo } from "../../../components/ui";
 
-function ProjectGallery({ images, name, alt }: {
+function ProjectGallery({
+  images,
+  name,
+  alt,
+}: {
   images: string[];
   name: string;
   alt: string;
@@ -34,7 +38,8 @@ function ProjectGallery({ images, name, alt }: {
       onTouchEnd={(e) => {
         if (touchStart.current === null) return;
 
-        const difference = e.changedTouches[0].clientX - touchStart.current;
+        const difference =
+          e.changedTouches[0].clientX - touchStart.current;
 
         if (Math.abs(difference) > 50) {
           difference > 0 ? previous() : next();
@@ -121,7 +126,8 @@ function ProjectGallery({ images, name, alt }: {
               zIndex: 2,
             }}
           >
-            {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+            {String(current + 1).padStart(2, "0")} /{" "}
+            {String(images.length).padStart(2, "0")}
           </div>
         </>
       )}
@@ -140,12 +146,16 @@ export default function Project({ slug }: { slug: string }) {
 
   return (
     <>
-      <PageTitle label={editorial.t75} title={p.name.toUpperCase()} />
+      <PageTitle
+        label={editorial.t75}
+        title={p.name.toUpperCase()}
+      />
 
       <section className="section project-detail">
-
         <div className="project-meta">
-          <span>{pl.categories[p.category as keyof typeof pl.categories]}</span>
+          <span>
+            {pl.categories[p.category as keyof typeof pl.categories]}
+          </span>
           <span>{p.year}</span>
           <span>{editorial.t68}</span>
         </div>
@@ -171,24 +181,46 @@ export default function Project({ slug }: { slug: string }) {
           {pl.demo} {extra.photoNotice}
         </p>
 
-        <nav className="project-pagination" aria-label={editorial.t78}>
-          <Link href={"/projekty/" + projects[(index + projects.length - 1) % projects.length].slug}>
+        <nav
+          className="project-pagination"
+          aria-label={editorial.t78}
+        >
+          <Link
+            href={
+              "/projekty/" +
+              projects[
+                (index + projects.length - 1) % projects.length
+              ].slug
+            }
+          >
             {editorial.t72}
             <br />
-            <strong>{projects[(index + projects.length - 1) % projects.length].name}</strong>
+            <strong>
+              {
+                projects[
+                  (index + projects.length - 1) % projects.length
+                ].name
+              }
+            </strong>
           </Link>
 
           <Link href="/projekty">
             {editorial.t73}
           </Link>
 
-          <Link href={"/projekty/" + projects[(index + 1) % projects.length].slug}>
+          <Link
+            href={
+              "/projekty/" +
+              projects[(index + 1) % projects.length].slug
+            }
+          >
             {editorial.t74}
             <br />
-            <strong>{projects[(index + 1) % projects.length].name}</strong>
+            <strong>
+              {projects[(index + 1) % projects.length].name}
+            </strong>
           </Link>
         </nav>
-
       </section>
 
       <CTA />

@@ -7,7 +7,6 @@ import {
   type TouchEvent,
   type MouseEvent
 } from "react";
-
 import Link from "next/link";
 import Image from "next/image";
 import {usePathname} from "next/navigation";
@@ -15,7 +14,6 @@ import {motion, AnimatePresence, useReducedMotion} from "framer-motion";
 import {useCopy, LanguageSwitcher} from "./locale";
 import {Menu, X, Plus, Minus} from "lucide-react";
 import {projects as baseProjects} from "../data/site";
-
 
 export function Header(){
   const {pl, editorial, extra} = useCopy();
@@ -53,7 +51,6 @@ export function Header(){
             {name}
           </Link>
         ))}
-
         <LanguageSwitcher />
       </nav>
 
@@ -73,7 +70,6 @@ export function Header(){
     </header>
   );
 }
-
 
 export function Photo({
   src,
@@ -99,7 +95,6 @@ export function Photo({
   );
 }
 
-
 export function Reveal({
   children,
   className = ""
@@ -122,7 +117,6 @@ export function Reveal({
   );
 }
 
-
 export function ProjectCard({
   project,
   index = 0
@@ -132,10 +126,10 @@ export function ProjectCard({
 }){
   const {pl, extra} = useCopy();
 
+  // Используем все фотографии проекта
   const images = project.gallery;
 
   const [current, setCurrent] = useState(0);
-
   const touchStart = useRef<{x: number; y: number} | null>(null);
   const ignoreClick = useRef(false);
 
@@ -166,7 +160,6 @@ export function ProjectCard({
       } else {
         previous();
       }
-
       ignoreClick.current = true;
     }
 
@@ -183,7 +176,6 @@ export function ProjectCard({
 
   return (
     <div className={"project-card project-" + index}>
-
       <div
         style={{
           position: "relative",
@@ -193,7 +185,6 @@ export function ProjectCard({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-
         <Link
           href={"/projekty/" + project.slug}
           onClickCapture={handleClickCapture}
@@ -208,7 +199,6 @@ export function ProjectCard({
 
         {images.length > 1 && (
           <>
-
             <button
               type="button"
               onClick={e => {
@@ -236,7 +226,6 @@ export function ProjectCard({
             >
               ‹
             </button>
-
 
             <button
               type="button"
@@ -266,7 +255,6 @@ export function ProjectCard({
               ›
             </button>
 
-
             <span
               style={{
                 position: "absolute",
@@ -284,12 +272,9 @@ export function ProjectCard({
             >
               {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
-
           </>
         )}
-
       </div>
-
 
       <Link
         href={"/projekty/" + project.slug}
@@ -300,11 +285,9 @@ export function ProjectCard({
           {pl.categories[project.category as keyof typeof pl.categories]} · {project.year}
         </span>
       </Link>
-
     </div>
   );
 }
-
 
 export function Portfolio(){
   const {pl, editorial, projects} = useCopy();
@@ -351,7 +334,6 @@ export function Portfolio(){
   );
 }
 
-
 export function ServiceList(){
   const {pl} = useCopy();
   const [active, setActive] = useState<number | null>(0);
@@ -377,7 +359,6 @@ export function ServiceList(){
     </div>
   );
 }
-
 
 export function ContactForm(){
   const {pl, editorial, extra} = useCopy();
@@ -419,16 +400,13 @@ export function ContactForm(){
 
           setStatus(c.success);
           form.reset();
-
         } catch {
           setStatus(c.error);
-
         } finally {
           setBusy(false);
         }
       }}
     >
-
       <div className="form-pair">
         <label>
           {c.name}
@@ -441,13 +419,11 @@ export function ContactForm(){
         </label>
       </div>
 
-
       <div className="form-pair">
         <label>
           {c.type}
           <select name="projectType" required defaultValue="">
             <option value="" disabled>{editorial.t99}</option>
-
             {Object.entries(pl.categories)
               .filter(([k]) => k !== "All")
               .map(([k, v]) => (
@@ -462,12 +438,10 @@ export function ContactForm(){
         </label>
       </div>
 
-
       <label>
         {c.message}
         <textarea name="message" required minLength={10} maxLength={5000} rows={4} />
       </label>
-
 
       <label className="consent">
         <input type="checkbox" name="consent" required />
@@ -485,7 +459,6 @@ export function ContactForm(){
       </button>
 
       <p role="status" aria-live="polite">{status}</p>
-
     </form>
   );
 }
