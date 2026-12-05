@@ -23,9 +23,10 @@ html[lang=ru]{--display:'Roboto Condensed','Oswald','Arial Narrow',sans-serif}ht
 }
 
 /* NEW PROJECT GALLERY */
+
 .detail-gallery {
   display: block !important;
-  position: relative;
+  position: relative !important;
   width: 100%;
 }
 
@@ -36,34 +37,66 @@ html[lang=ru]{--display:'Roboto Condensed','Oswald','Arial Narrow',sans-serif}ht
   margin: 0 !important;
 }
 
-.detail-gallery > button {
+/* Gallery arrows */
+
+html body #main .project-detail .detail-gallery > button {
   position: absolute !important;
   top: 50% !important;
+  width: 46px !important;
+  height: 46px !important;
+
   transform: translateY(-50%) !important;
-  width: 48px !important;
-  height: 48px !important;
-  border: 1px solid rgba(255,255,255,0.65) !important;
+
+  border: 1px solid transparent !important;
   border-radius: 50% !important;
-  background: rgba(20,20,20,0.35) !important;
+
+  background: transparent !important;
+  background-color: transparent !important;
+
   color: #fff !important;
-  font-size: 30px !important;
+  font-size: 38px !important;
   font-weight: 300 !important;
+
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  backdrop-filter: blur(8px) !important;
+
+  padding: 0 !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  outline: none !important;
   z-index: 5 !important;
+  cursor: pointer !important;
 }
+
+html body #main .project-detail .detail-gallery > button:hover,
+html body #main .project-detail .detail-gallery > button:focus,
+html body #main .project-detail .detail-gallery > button:active {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  outline: none !important;
+}
+
+/* Left arrow */
 
 .detail-gallery > button:first-of-type {
-  left: 24px !important;
+  left: 12px !important;
 }
+
+/* Right arrow */
 
 .detail-gallery > button:nth-of-type(2) {
-  right: 24px !important;
+  right: 12px !important;
 }
 
-@media(max-width:700px) {
+/* Mobile */
+
+@media (max-width: 700px) {
   .detail-gallery > .photo {
     height: 480px !important;
     min-height: 0;

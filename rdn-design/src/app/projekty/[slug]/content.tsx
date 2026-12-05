@@ -61,23 +61,19 @@ function ProjectGallery({
             aria-label="Previous photo"
             style={{
               position: "absolute",
-              left: "24px",
+              left: 12,
               top: "50%",
               transform: "translateY(-50%)",
-              width: "48px",
-              height: "48px",
-              border: "1px solid rgba(255,255,255,0.65)",
-              borderRadius: "50%",
-              background: "rgba(20,20,20,0.35)",
-              color: "#fff",
-              fontSize: "30px",
+              zIndex: 5,
+              border: "none",
+              outline: "none",
+              background: "transparent",
+              color: "white",
+              fontSize: 38,
               fontWeight: 300,
               cursor: "pointer",
-              zIndex: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              backdropFilter: "blur(8px)",
+              padding: 0,
+              textShadow: "0 1px 8px rgba(0,0,0,.7)",
             }}
           >
             ‹
@@ -89,23 +85,19 @@ function ProjectGallery({
             aria-label="Next photo"
             style={{
               position: "absolute",
-              right: "24px",
+              right: 12,
               top: "50%",
               transform: "translateY(-50%)",
-              width: "48px",
-              height: "48px",
-              border: "1px solid rgba(255,255,255,0.65)",
-              borderRadius: "50%",
-              background: "rgba(20,20,20,0.35)",
-              color: "#fff",
-              fontSize: "30px",
+              zIndex: 5,
+              border: "none",
+              outline: "none",
+              background: "transparent",
+              color: "white",
+              fontSize: 38,
               fontWeight: 300,
               cursor: "pointer",
-              zIndex: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              backdropFilter: "blur(8px)",
+              padding: 0,
+              textShadow: "0 1px 8px rgba(0,0,0,.7)",
             }}
           >
             ›
@@ -114,16 +106,16 @@ function ProjectGallery({
           <div
             style={{
               position: "absolute",
-              right: "24px",
-              bottom: "24px",
-              padding: "9px 14px",
-              background: "rgba(20,20,20,0.45)",
-              border: "1px solid rgba(255,255,255,0.35)",
-              color: "#fff",
-              fontSize: "11px",
-              letterSpacing: "2px",
-              backdropFilter: "blur(8px)",
-              zIndex: 2,
+              bottom: 12,
+              right: 12,
+              zIndex: 5,
+              background: "transparent",
+              color: "white",
+              padding: 0,
+              fontSize: 12,
+              letterSpacing: 2,
+              pointerEvents: "none",
+              textShadow: "0 1px 8px rgba(0,0,0,.7)",
             }}
           >
             {String(current + 1).padStart(2, "0")} /{" "}
